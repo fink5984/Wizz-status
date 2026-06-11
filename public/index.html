@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wizz Air · Delay Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header>
+    <div class="brand">
+      <div class="wizz-logo">W<span>6</span></div>
+      <div>
+        <div class="brand-title">Delay Monitor</div>
+        <div class="brand-sub">Wizz Air · Live Tracking</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="status-pill" id="statusPill">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusLabel">Loading…</span>
+      </div>
+      <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle light / dark mode">🌙</button>
+      <button class="run-btn" id="runBtn" onclick="triggerRun()" disabled>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"></polyline>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+        </svg>
+        Run Now
+      </button>
+    </div>
+  </header>
+
+  <!-- ── Main ── -->
+  <main>
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon">🕐</div>
+        <div class="stat-body">
+          <div class="stat-label">Last Updated</div>
+          <div class="stat-value" id="statLastUpdated">—</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⏱</div>
+        <div class="stat-body">
+          <div class="stat-label">Next Check</div>
+          <div class="stat-value tabular" id="statNextRun">—</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✈️</div>
+        <div class="stat-body">
+          <div class="stat-label">Routes Checked</div>
+          <div class="stat-value" id="statRoutes">—</div>
+        </div>
+      </div>
+      <div class="stat-card" id="delayCard">
+        <div class="stat-icon">⚠️</div>
+        <div class="stat-body">
+          <div class="stat-label">Delayed Flights</div>
+          <div class="stat-value" id="statDelayed">—</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-body">
+          <div class="stat-label">Scan Duration</div>
+          <div class="stat-value" id="statDuration">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delays Table -->
+    <div class="section">
+      <div class="section-header">
+        <h2>
+          Active Delays
+          <span class="count-badge" id="delayBadge">0</span>
+        </h2>
+        <div class="refresh-info">
+          Auto-refresh in <strong id="refreshCountdown">—</strong>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="delayTable">
+          <thead>
+            <tr>
+              <th>Flight</th>
+              <th>From</th>
+              <th>To</th>
+              <th>Date</th>
+              <th>Scheduled</th>
+              <th>Estimated</th>
+              <th>Dep Delay</th>
+              <th>Arr Delay</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="delayBody">
+            <tr class="empty-row">
+              <td colspan="9">
+                <div class="empty-state">
+                  <div class="spinner"></div>
+                  <span>Loading flight data…</span>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- History Chart -->
+    <div class="section">
+      <div class="section-header">
+        <h2>Check History <span class="dim">last 20 scans</span></h2>
+      </div>
+      <div class="history-chart" id="historyChart">
+        <div class="empty-state"><span>No history yet</span></div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

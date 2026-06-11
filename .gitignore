@@ -1,0 +1,15 @@
+node_modules/
+data/
+logs/
+*.log
+
+# PS scripts (optional - remove if you want them tracked)
+fetch_delays.ps1
+fetch_flights.ps1
+setup_scheduler.ps1
+
+# Raw data files (large/sensitive)
+raw_response.json
+flights_today.json
+delays_today.json
+flights_summary.json
